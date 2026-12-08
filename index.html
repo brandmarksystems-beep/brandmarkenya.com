@@ -134,33 +134,79 @@ nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,.45); background: rgba(0,0,0,.9
 .slbl.cy::before { background: var(--cyan); }
 
 /* HOME / HERO */
-#p-home { background: linear-gradient(135deg, #000 0%, #001a1d 50%, #000d10 100%); padding: 30px var(--pad) 50px; }
+#p-home { background: linear-gradient(135deg, #000 0%, #001a1d 50%, #000d10 100%); padding: 0; }
 .hero-body {
-  max-width: 1200px; margin: 0 auto; display: grid;
-  grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center;
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0; min-height: calc(100vh - var(--nav-h) - var(--footer-h));
+  align-items: stretch; padding: 0 var(--pad);
 }
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 60px 48px 60px 0; border-right: 1px solid rgba(0,200,212,.12);
+}
+.hero-eyebrow {
+  font-size: .62rem; letter-spacing: .28em; text-transform: uppercase;
+  color: var(--cyan); margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-eyebrow::before { content:''; display:block; width:28px; height:1px; background:var(--cyan); }
 .hero-tagline {
-  grid-column: 1 / -1; text-align: center;
-  font-family: 'Raleway', sans-serif; font-style: italic; font-weight: 700;
-  font-size: clamp(1.15rem, 2.5vw, 1.55rem); color: var(--cyan); margin-bottom: 12px;
+  font-family: 'Cormorant Garamond', serif; font-weight: 300; font-style: normal;
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem); color: #fff;
+  line-height: 1.12; margin-bottom: 22px; letter-spacing: -.01em;
 }
-.hero-slider {
-  width: 100%; aspect-ratio: 16/10; overflow: hidden;
-  border: 1px solid rgba(0,200,212,.2); border-radius: 12px; background: #001215;
+.hero-tagline strong { color: var(--cyan); font-weight: 300; }
+.hero-desc { font-size: .95rem; line-height: 1.85; color: var(--muted); margin-bottom: 32px; max-width: 480px; }
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+.hero-perks {
+  display: flex; flex-wrap: wrap; gap: 10px 24px; padding-top: 28px;
+  border-top: 1px solid rgba(255,255,255,.08);
 }
-.hero-slider-track { display: flex; width: 800%; height: 100%; animation: heroSlider 28s linear infinite; }
-.hero-slider:hover .hero-slider-track { animation-play-state: paused; }
-.hero-slide { flex: 0 0 12.5%; width: 12.5%; height: 100%; }
-.hero-slide img { width: 100%; height: 100%; object-fit: cover; }
-@keyframes heroSlider { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.hero-desc { font-size: .92rem; line-height: 1.8; color: var(--muted); margin-bottom: 22px; }
-.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
-.hero-stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.hero-perk { font-size: .7rem; color: rgba(255,255,255,.55); display: flex; align-items: center; gap: 7px; }
+.hero-perk span { color: var(--cyan); font-size: .75rem; }
+
+/* RIGHT: Crossfade image stack */
+.hero-right {
+  position: relative; overflow: hidden;
+}
+.hero-fade-track {
+  position: absolute; inset: 0;
+}
+.hero-fade-slide {
+  position: absolute; inset: 0;
+  opacity: 0; transition: opacity 1.2s ease-in-out;
+}
+.hero-fade-slide.active { opacity: 1; }
+.hero-fade-slide img { width: 100%; height: 100%; object-fit: cover; }
+.hero-fade-slide::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to right, rgba(0,10,12,.55) 0%, transparent 50%);
+}
+/* Dot indicators */
+.hero-dots {
+  position: absolute; bottom: 24px; right: 24px; display: flex; gap: 7px; z-index: 10;
+}
+.hero-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: rgba(255,255,255,.3); border: none; cursor: pointer;
+  transition: background .3s, transform .3s; padding: 0;
+}
+.hero-dot.active { background: var(--cyan); transform: scale(1.3); }
+
+/* Stats row — full width below hero columns */
+.hero-stats-row {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgba(0,200,212,.12);
+}
 .hstat {
-  background: rgba(0,200,212,.07); border: 1px solid rgba(0,200,212,.18);
-  padding: 14px; border-radius: 8px; text-align: center;
+  padding: 22px 20px; text-align: center;
+  border-right: 1px solid rgba(0,200,212,.1);
+  background: rgba(0,200,212,.03);
 }
-.hstat-n { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; color: var(--cyan); }
+.hstat:last-child { border-right: none; }
+.hstat-n { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--cyan); }
 .hstat-l { font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
 
 /* ABOUT */
@@ -515,8 +561,27 @@ nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,.45); background: rgba(0,0,0,.9
 @media (max-width: 900px) {
   .hamburger { display: flex; }
   .nav-links { display: none; }
-  .hero-body { grid-template-columns: 1fr; gap: 20px; }
-  .hero-stats { grid-template-columns: 1fr 1fr; }
+  /* Hero: single column on mobile */
+  .hero-body {
+    grid-template-columns: 1fr;
+    min-height: auto; padding: 0;
+  }
+  .hero-left {
+    padding: 36px var(--pad) 28px;
+    border-right: none; border-bottom: 1px solid rgba(0,200,212,.12);
+    order: 2;
+  }
+  .hero-right {
+    order: 1;
+    height: 56vw; min-height: 220px; max-height: 380px;
+    position: relative;
+  }
+  .hero-tagline { font-size: clamp(1.6rem, 6vw, 2.4rem); }
+  .hero-stats-row { grid-template-columns: 1fr 1fr; }
+  .hstat { border-right: 1px solid rgba(0,200,212,.1); }
+  .hstat:nth-child(2n) { border-right: none; }
+  .hstat:nth-child(3), .hstat:nth-child(4) { border-top: 1px solid rgba(0,200,212,.1); }
+  /* other panels */
   #p-about { flex-direction: column; }
   .ab-vis { width: 100%; height: 180px; }
   .svc-grid { grid-template-columns: 1fr 1fr; }
@@ -530,6 +595,7 @@ nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,.45); background: rgba(0,0,0,.9
   .gal-grid { grid-template-columns: 1fr 1fr; }
   .dir-grid { grid-template-columns: 1fr; }
   .discovery-grid { grid-template-columns: 1fr; }
+  .hero-perks { gap: 8px 16px; }
 }
 </style>
 </head>
@@ -578,33 +644,50 @@ nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,.45); background: rgba(0,0,0,.9
   <!-- HOME -->
   <div class="panel active" id="p-home">
     <div class="hero-body">
-      <h1 class="hero-tagline"><strong>Print &amp; Brand from anywhere in Eldoret</strong></h1>
-      
-      <div class="hero-left">
-        <div class="hero-slider" id="heroSlider">
-          <div class="hero-slide"><img src="/portfolio-images/huduma-centre-desk.webp" alt="Huduma Centre" loading="eager"></div>
-          <div class="hero-slide"><img src="/portfolio-images/apparel-collage-branding.webp" alt="Branded Apparel" loading="lazy"></div>
-          <div class="hero-slide"><img src="/portfolio-images/nuru-boutique-3d.webp" alt="Nuru Boutique" loading="lazy"></div>
-          <div class="hero-slide"><img src="/portfolio-images/brandmark-embroidery-workshop.webp" alt="Embroidery Workshop" loading="lazy"></div>
-        </div>
-      </div>
 
-      <div class="hero-right">
+      <!-- LEFT: Text content -->
+      <div class="hero-left">
+        <p class="hero-eyebrow">Branding and Printing · Eldoret, Kenya</p>
+        <h1 class="hero-tagline">Print and Brand Your<br><strong>Business From Anywhere</strong></h1>
         <p class="hero-desc">
-          Business cards, banners, t-shirts, signage, embroidery &amp; funeral programs, posters, brochures, caps, umbrellas, diaries, notebooks, pens — done in-house at our production space in Eldoret.
+          T-shirts, banners, business cards, signage, embroidery &amp; funeral programs, posters, brochures, caps, umbrellas, diaries, notebooks, pens — done in-house at our production space in Eldoret.
         </p>
         <div class="hero-btns">
           <button class="btn-c" onclick="go('services')">Our Services</button>
           <button class="btn-o" onclick="go('quote')">Get a Quote</button>
         </div>
+        <div class="hero-perks">
+          <div class="hero-perk"><span>✓</span> Same-day possible</div>
+          <div class="hero-perk"><span>✓</span> Pickup at Aya House</div>
+          <div class="hero-perk"><span>✓</span> Proof before print</div>
+          <div class="hero-perk"><span>✓</span> M-Pesa accepted</div>
+        </div>
       </div>
 
-      <div class="hero-stats">
+      <!-- RIGHT: Crossfade image gallery -->
+      <div class="hero-right">
+        <div class="hero-fade-track" id="heroFadeTrack">
+          <div class="hero-fade-slide active"><img src="/portfolio-images/huduma-centre-desk.webp" alt="Huduma Centre" loading="eager"></div>
+          <div class="hero-fade-slide"><img src="/portfolio-images/apparel-collage-branding.webp" alt="Branded Apparel" loading="lazy"></div>
+          <div class="hero-fade-slide"><img src="/portfolio-images/nuru-boutique-3d.webp" alt="Nuru Boutique" loading="lazy"></div>
+          <div class="hero-fade-slide"><img src="/portfolio-images/brandmark-embroidery-workshop.webp" alt="Embroidery Workshop" loading="lazy"></div>
+        </div>
+        <div class="hero-dots" id="heroDots">
+          <button class="hero-dot active" onclick="heroGoTo(0)"></button>
+          <button class="hero-dot" onclick="heroGoTo(1)"></button>
+          <button class="hero-dot" onclick="heroGoTo(2)"></button>
+          <button class="hero-dot" onclick="heroGoTo(3)"></button>
+        </div>
+      </div>
+
+      <!-- STATS: full-width row -->
+      <div class="hero-stats-row">
         <div class="hstat"><div class="hstat-n">100+</div><div class="hstat-l">Brands Built</div></div>
         <div class="hstat"><div class="hstat-n">12+</div><div class="hstat-l">Industries</div></div>
         <div class="hstat"><div class="hstat-n">100%</div><div class="hstat-l">Quality Promise</div></div>
         <div class="hstat"><div class="hstat-n">∞</div><div class="hstat-l">Creativity</div></div>
       </div>
+
     </div>
 
     <section class="discovery-section">
@@ -1359,17 +1442,27 @@ function discoveryCategory(btn, cat) {
   discoverySearch();
 }
 
+/* ========== HERO CROSSFADE SLIDESHOW ========== */
+var heroIdx = 0;
+var heroSlides, heroDotEls, heroTimer;
+
+function heroGoTo(n) {
+  if (!heroSlides) return;
+  heroSlides[heroIdx].classList.remove('active');
+  heroDotEls[heroIdx].classList.remove('active');
+  heroIdx = (n + heroSlides.length) % heroSlides.length;
+  heroSlides[heroIdx].classList.add('active');
+  heroDotEls[heroIdx].classList.add('active');
+  clearInterval(heroTimer);
+  heroTimer = setInterval(function(){ heroGoTo(heroIdx + 1); }, 25000);
+}
+
 /* ========== INIT ========== */
 document.addEventListener('DOMContentLoaded', function() {
-  var slider = document.getElementById('heroSlider');
-  if (slider) {
-    var slides = Array.prototype.slice.call(slider.querySelectorAll('.hero-slide'));
-    var track = document.createElement('div');
-    track.className = 'hero-slider-track';
-    slider.innerHTML = '';
-    slider.appendChild(track);
-    slides.forEach(function(s) { track.appendChild(s); });
-    slides.forEach(function(s) { track.appendChild(s.cloneNode(true)); });
+  heroSlides = Array.prototype.slice.call(document.querySelectorAll('.hero-fade-slide'));
+  heroDotEls = Array.prototype.slice.call(document.querySelectorAll('.hero-dot'));
+  if (heroSlides.length) {
+    heroTimer = setInterval(function(){ heroGoTo(heroIdx + 1); }, 25000);
   }
   renderGallery();
   discoverySearch();
