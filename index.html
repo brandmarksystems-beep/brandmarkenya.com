@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="Your one-stop centre for digital printing, signage, brand identity and corporate wear in Eldoret, Kenya."/>
 <link rel="canonical" href="https://brandmarkenya.com"/>
 <title>BrandMark Systems Ltd — Inspired Branding</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Nunito:wght@900&family=Raleway:ital,wght@1,700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Inter:wght@900&family=Nunito:wght@900&family=Raleway:ital,wght@1,700&display=swap" rel="stylesheet"/>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HPZ7GK21KM"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HPZ7GK21KM');</script>
 
@@ -152,11 +152,11 @@ nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,.45); background: rgba(0,0,0,.9
 }
 .hero-eyebrow::before { content:''; display:block; width:28px; height:1px; background:var(--cyan); }
 .hero-tagline {
-  font-family: 'Cormorant Garamond', serif; font-weight: 300; font-style: normal;
+  font-family: 'Inter', 'Raleway', sans-serif; font-weight: 900; font-style: normal;
   font-size: clamp(2.2rem, 4.5vw, 3.8rem); color: #fff;
-  line-height: 1.12; margin-bottom: 22px; letter-spacing: -.01em;
+  line-height: 1.08; margin-bottom: 22px; letter-spacing: -.03em;
 }
-.hero-tagline strong { color: var(--cyan); font-weight: 300; }
+.hero-tagline strong { color: #fff; font-weight: 900; }
 .hero-desc { font-size: .95rem; line-height: 1.85; color: var(--muted); margin-bottom: 32px; max-width: 480px; }
 .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
 .hero-perks {
@@ -181,7 +181,7 @@ nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,.45); background: rgba(0,0,0,.9
 .hero-fade-slide img { width: 100%; height: 100%; object-fit: cover; }
 .hero-fade-slide::after {
   content: ''; position: absolute; inset: 0;
-  background: linear-gradient(to right, rgba(0,10,12,.55) 0%, transparent 50%);
+  background: linear-gradient(to right, rgba(0,10,12,.18) 0%, transparent 30%);
 }
 /* Dot indicators */
 .hero-dots {
@@ -576,7 +576,7 @@ nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,.45); background: rgba(0,0,0,.9
     height: 56vw; min-height: 220px; max-height: 380px;
     position: relative;
   }
-  .hero-tagline { font-size: clamp(1.6rem, 6vw, 2.4rem); }
+  .hero-tagline { font-size: clamp(1.8rem, 8vw, 2.6rem); letter-spacing: -.02em; }
   .hero-stats-row { grid-template-columns: 1fr 1fr; }
   .hstat { border-right: 1px solid rgba(0,200,212,.1); }
   .hstat:nth-child(2n) { border-right: none; }
@@ -785,9 +785,6 @@ nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,.45); background: rgba(0,0,0,.9
         <button class="gfil" onclick="filterGal('wall',this)">Wall</button>
         <button class="gfil" onclick="filterGal('signage',this)">Signage</button>
         <button class="gfil" onclick="filterGal('apparel',this)">Apparel</button>
-        <button class="gfil" onclick="filterGal('promo',this)">Promo</button>
-        <button class="gfil" onclick="filterGal('banners',this)">Banners</button>
-        <button class="gfil" onclick="filterGal('vehicle',this)">Vehicle</button>
       </div>
       
       <div class="gal-grid" id="galGrid"></div>
@@ -1269,14 +1266,12 @@ var galleryAll = [
   {label:'BrandMark Embroidery', cat:'apparel', src:'/portfolio-images/brandmark-embroidery-workshop.webp'},
   {label:'NCPB Agricultural Hub', cat:'signage', src:'/portfolio-images/ncpb-agricultural-hub-3d.webp'},
   {label:'World Vision Nutrition Murals', cat:'wall', src:'/portfolio-images/world-vision-nutrition-murals.webp'},
-  {label:'BrandMark Workshop', cat:'promo', src:'/portfolio-images/brandmark-workshop.webp'},
   // Newly added
   {label:'Huduma Kenya Branding', cat:'wall', src:'/portfolio-images/huduma-kenya-branding.webp'},
   {label:'World Vision Field Jacket Back', cat:'apparel', src:'/portfolio-images/world-vision-field-jacket-back.webp'},
   {label:'Coca-Cola Refreshingly', cat:'wall', src:'/portfolio-images/coca-cola-refreshingly.webp'},
   {label:'Chayil Before & After', cat:'wall', src:'/portfolio-images/chayil-before-and-after-branding.webp'},
-  {label:'Malaika Fashions', cat:'apparel', src:'/portfolio-images/malaika-fashions.webp'},
-  {label:'BrandMark Logo', cat:'promo', src:'/portfolio-images/brandmark-logo.webp'}
+  {label:'Malaika Fashions', cat:'apparel', src:'/portfolio-images/malaika-fashions.webp'}
 ];
 var galleryFiltered = galleryAll.slice();
 var lbIdx = 0;
