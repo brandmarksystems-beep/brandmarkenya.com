@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="description" content="BrandMark Systems Ltd — Inspired Branding. Digital printing, signage, brand identity and corporate wear in Eldoret, Kenya."/>
 <meta name="keywords" content="printing Eldoret, branding Kenya, signage, digital print, corporate wear, BrandMark Systems"/>
@@ -1310,46 +1311,31 @@ function lbNav(dir) {
   document.getElementById('lb-caption').textContent = galleryFiltered[lbIdx].label;
 }
 
-/* ========== DIRECTORY ========== */
-var dirData = [
-  {id:"bm-001", name:"BrandMark Systems Ltd", featured:true, verified:true, cats:["graphic-design","digital-print","signage","apparel","promotional"], tagline:"Inspired Branding...", icon:"🖨️", desc:"Your one-stop centre for branding, printing and signage in Eldoret and beyond.", location:"Eldoret", phone:"+254 736 900 750", whatsapp:"254725776082", website:"https://brandmarkenya.com"},
-  {id:"bm-002", name:"PrintHouse Nairobi", featured:true, verified:true, cats:["digital-print","large-format"], tagline:"Precision printing, every time", icon:"🖼️", desc:"Large-format digital printing specialists serving Nairobi's corporate market.", location:"Nairobi", phone:"+254 722 100 200", whatsapp:"254722100200", website:""},
-  {id:"bm-003", name:"SignCraft Kenya", featured:false, verified:true, cats:["signage"], tagline:"Signs that sell", icon:"🪧", desc:"Professional signage fabrication and installation across Kenya.", location:"Kisumu", phone:"+254 711 300 400", whatsapp:"254711300400", website:""},
-  {id:"bm-004", name:"ThreadBrands Apparel", featured:false, verified:false, cats:["apparel","promotional"], tagline:"Wear your brand with pride", icon:"👕", desc:"Custom branded apparel, embroidery and screen printing.", location:"Nairobi", phone:"+254 701 500 600", whatsapp:"254701500600", website:""},
-  {id:"bm-005", name:"CreativeEdge Design Studio", featured:false, verified:true, cats:["graphic-design"], tagline:"Design that means business", icon:"✏️", desc:"Full-service graphic design studio in Nakuru.", location:"Nakuru", phone:"+254 733 700 800", whatsapp:"254733700800", website:""},
-  {id:"bm-006", name:"EventPrint Kenya", featured:false, verified:false, cats:["events","promotional"], tagline:"Your event. Your brand.", icon:"🎪", desc:"Specialist event branding and print solutions.", location:"Nairobi", phone:"+254 720 900 100", whatsapp:"254720900100", website:""},
-  {id:"bm-007", name:"First Choice Cleaning Services", featured:false, verified:true, cats:["professional"], tagline:"Professional cleaning, done right", icon:"🧹", desc:"Office and commercial cleaning services in Nairobi.", location:"Nairobi", phone:"+254 725 929 303", whatsapp:"254725929303", website:"https://www.fchoice.co.ke/"},
-  {id:"bm-008", name:"Champions Movers", featured:false, verified:true, cats:["professional"], tagline:"Reliable Moving Services", icon:"🚚", desc:"House moving, office relocation and furniture transport in Eldoret.", location:"Eldoret", phone:"+254 725 148 143", whatsapp:"254725148143", website:""},
-  {id:"bm-009", name:"Galaxy Towing and Breakdown", featured:false, verified:true, cats:["professional"], tagline:"Flatbed Towing in Nairobi", icon:"🚛", desc:"24/7 emergency roadside assistance across Nairobi.", location:"Nairobi", phone:"+254 707 539 673", whatsapp:"254707539673", website:"https://www.galaxytowing.co.ke"},
-  {id:"bm-010", name:"The Clock Limited", featured:false, verified:true, cats:["digital-print","signage","apparel"], tagline:"Large format printing in Eldoret", icon:"🖨️", desc:"Banners, DTF, jerseys, signs and general branding works.", location:"Eldoret", phone:"0721625188", whatsapp:"254721625188", website:""},
 
-  /* ===== Salons ===== */
-  {id:"bm-011", name:"Mwangiz Beauty Parlour", featured:false, verified:true, cats:["salon","beauty"], tagline:"Hair, makeup, nails & skincare", icon:"💇", desc:"Premier beauty and wellness centre with branches at Kims Plaza and Rupa’s Mall.", location:"Eldoret", phone:"+254 724 466 937", whatsapp:"254724466937", website:""},
-  {id:"bm-012", name:"Exquisite Parlour Ltd", featured:false, verified:true, cats:["salon","beauty"], tagline:"Beauty, grooming and relaxation", icon:"💅", desc:"One-stop salon, barber shop, manicure, pedicure and spa at Zion Mall.", location:"Eldoret", phone:"+254 704 645 464", whatsapp:"254704645464", website:""},
-  {id:"bm-013", name:"Infinity Beauty Parlour", featured:false, verified:true, cats:["salon","beauty"], tagline:"Modern hair and beauty", icon:"✨", desc:"Comprehensive hair and beauty services on the 2nd floor of Rupa’s Mall.", location:"Eldoret", phone:"+254 111 884 111", whatsapp:"254111884111", website:""},
-  {id:"bm-014", name:"KJ Salon and Barbershop", featured:false, verified:true, cats:["salon","beauty"], tagline:"Stylish haircuts and grooming", icon:"💈", desc:"Modern salon and barbershop on the 1st floor of Zion Mall.", location:"Eldoret", phone:"+254 710 472 946", whatsapp:"254710472946", website:""},
-  {id:"bm-015", name:"Bliss Salon Eldoret", featured:false, verified:true, cats:["salon","beauty"], tagline:"Look good, feel good", icon:"💇‍♀️", desc:"Full beauty services at Dalsa Center, Oloo Street.", location:"Eldoret", phone:"+254 711 730 151", whatsapp:"254711730151", website:""},
-  {id:"bm-016", name:"Lavish Beauty Parlour", featured:false, verified:true, cats:["salon","beauty"], tagline:"Cosmetic treatments for men & women", icon:"💄", desc:"Beauty parlour offering a wide range of cosmetic services on Oginga Odinga Street.", location:"Eldoret", phone:"+254 720 119 953", whatsapp:"254720119953", website:""},
+// ========== DIRECTORY - FROM SUPABASE ==========
+var dirData = [];
+var supabaseClient = supabase.createClient(
+  "https://rmgguhotdkguqcydiywh.supabase.co",
+  "sb_publishable_O3ICznusa9O3Hv5AF6jhnA_N7ryjjzj"
+);
 
-  /* ===== Fast Food & Casual Dining ===== */
-  {id:"bm-017", name:"KFC Eldoret", featured:false, verified:true, cats:["restaurant","fast-food"], tagline:"Finger lickin' good", icon:"🍗", desc:"Popular fast-food outlet at Rupa’s Mall serving fried chicken and more.", location:"Eldoret", phone:"+254 799 496 352", whatsapp:"254799496352", website:""},
-  {id:"bm-018", name:"Big Square Eldoret", featured:false, verified:true, cats:["restaurant","fast-food"], tagline:"Burgers, ribs & good times", icon:"🍔", desc:"Casual dining with gourmet burgers, ribs, pizza and shakes at Rupa’s Mall.", location:"Eldoret", phone:"+254 780 202 059", whatsapp:"254780202059", website:""},
-  {id:"bm-019", name:"Bakers Point", featured:false, verified:true, cats:["restaurant","cafe"], tagline:"Cakes, pizza & café favourites", icon:"🍰", desc:"Bakery, pizzeria and café with outlets at Rupa’s Mall and Zion Mall.", location:"Eldoret", phone:"+254 723 577 000", whatsapp:"254723577000", website:""},
-  {id:"bm-020", name:"Java House – Rupa’s Mall", featured:false, verified:true, cats:["restaurant","cafe"], tagline:"Great coffee & casual dining", icon:"☕", desc:"Full-service Java House branch at Rupa’s Mall offering coffee, meals and more.", location:"Eldoret", phone:"+254 792 322 378", whatsapp:"254792322378", website:"https://javahouseafrica.com"},
+async function loadDirectory() {
+  const { data, error } = await supabaseClient
+    .from('businesses')
+    .select('*')
+    .order('featured', { ascending: false })
+    .order('name', { ascending: true });
 
-  /* ===== Hospitals ===== */
-  {id:"bm-021", name:"Moi Teaching & Referral Hospital", featured:false, verified:true, cats:["hospital","healthcare"], tagline:"National referral hospital", icon:"🏥", desc:"Major public teaching and referral hospital on Nandi Road serving the region.", location:"Eldoret", phone:"+254 706 390 391", whatsapp:"254706390391", website:"https://www.mtrh.go.ke"},
-  {id:"bm-022", name:"Eldoret Hospital", featured:false, verified:true, cats:["hospital","healthcare"], tagline:"Trusted private healthcare", icon:"🏨", desc:"Established private hospital on Makasembo Road with 24-hour emergency services.", location:"Eldoret", phone:"+254 722 231 438", whatsapp:"254722231438", website:"https://www.eldorethospital.com"},
-  {id:"bm-023", name:"Cedar Hospital", featured:false, verified:true, cats:["hospital","healthcare"], tagline:"Premium healthcare in Eldoret", icon:"🏥", desc:"Modern private hospital on Sosiani Street offering general and surgical care.", location:"Eldoret", phone:"+254 726 007 594", whatsapp:"254726007594", website:"https://cedarhospital.co.ke"},
-  {id:"bm-024", name:"Rapha Hospital & Clinics", featured:false, verified:true, cats:["hospital","healthcare"], tagline:"Health for life", icon:"🏥", desc:"Private hospital and clinics off Eldoret-Kisumu Highway opposite Eldoret Sports Club.", location:"Eldoret", phone:"+254 711 900 706", whatsapp:"254711900706", website:""},
+  if (error) {
+    console.log("Supabase error:", error.message);
+    return;
+  }
 
-  /* ===== Graphic Design & Web Developers ===== */
-  {id:"bm-025", name:"Wezatec Ltd", featured:false, verified:true, cats:["graphic-design","web-design","software"], tagline:"Software, websites & branding", icon:"💻", desc:"Custom software, websites, apps and graphic design based at Kims Plaza.", location:"Eldoret", phone:"+254 740 840 684", whatsapp:"254740840684", website:""},
-  {id:"bm-026", name:"Elsoft Media", featured:false, verified:true, cats:["web-design","graphic-design","digital-marketing"], tagline:"Web, design & digital solutions", icon:"🌐", desc:"Web design, graphic design and digital marketing services in Eldoret.", location:"Eldoret", phone:"+254 722 118 272", whatsapp:"254722118272", website:""},
-  {id:"bm-027", name:"GraphiPro Services", featured:false, verified:true, cats:["graphic-design"], tagline:"Quality graphics that position your brand", icon:"🎨", desc:"Graphic design and branding services located at Zion Mall.", location:"Eldoret", phone:"+254 725 918 002", whatsapp:"254725918002", website:""},
-  {id:"bm-028", name:"Bii Graphics", featured:false, verified:true, cats:["graphic-design","signage","print"], tagline:"Logos, signage & print solutions", icon:"🖌️", desc:"Graphic design, car wraps, logos, banners and printing at Tabain Plaza.", location:"Eldoret", phone:"+254 725 375 285", whatsapp:"254725375285", website:""}
-];
+  dirData = (data || []).map(b => ({ ...b, desc: b.description }));
+  dirInit();
+}
 
+loadDirectory();
 var dirActiveCat = "all";
 var dirActiveSearch = "";
 
