@@ -1323,6 +1323,7 @@ async function loadDirectory() {
   const { data, error } = await supabaseClient
     .from('businesses')
     .select('*')
+        .eq('status', 'approved')
     .order('featured', { ascending: false })
     .order('name', { ascending: true });
 
